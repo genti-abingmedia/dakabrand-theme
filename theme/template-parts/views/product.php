@@ -99,11 +99,11 @@ $share_title = rawurlencode($product->get_name());
               <button type="button" class="product-lightbox__arrow product-lightbox__arrow--prev" data-lightbox-prev aria-label="<?php esc_attr_e('Previous image', 'dakabrand'); ?>"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7"/></svg></button>
               <button type="button" class="product-lightbox__arrow product-lightbox__arrow--next" data-lightbox-next aria-label="<?php esc_attr_e('Next image', 'dakabrand'); ?>"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7"/></svg></button>
             <?php endif; ?>
-            <img class="product-lightbox__image" data-lightbox-main src="<?php echo esc_url(staticbridge_resized_attachment_url($image_ids[0], 1600)); ?>" alt="<?php echo esc_attr($product->get_name()); ?>">
+            <img class="product-lightbox__image" data-lightbox-main src="<?php echo esc_url(wp_get_attachment_url($image_ids[0])); ?>" loading="lazy" alt="<?php echo esc_attr($product->get_name()); ?>">
             <?php if (count($image_ids) > 1) : ?>
               <div class="product-lightbox__thumbs" aria-label="<?php esc_attr_e('Choose product image', 'dakabrand'); ?>">
                 <?php foreach ($image_ids as $index => $image_id) : ?>
-                  <button type="button" class="product-lightbox__thumb<?php echo 0 === $index ? ' is-active' : ''; ?>" data-lightbox-thumb data-image-src="<?php echo esc_url(staticbridge_resized_attachment_url($image_id, 1600)); ?>" data-image-alt="<?php echo esc_attr(sprintf(__('%1$s — view %2$d', 'dakabrand'), $product->get_name(), $index + 1)); ?>" aria-label="<?php echo esc_attr(sprintf(__('Show image %1$d of %2$d', 'dakabrand'), $index + 1, count($image_ids))); ?>" aria-pressed="<?php echo 0 === $index ? 'true' : 'false'; ?>"><?php echo wp_get_attachment_image($image_id, 'woocommerce_thumbnail', false, array('alt' => '', 'loading' => 'lazy')); ?></button>
+                  <button type="button" class="product-lightbox__thumb<?php echo 0 === $index ? ' is-active' : ''; ?>" data-lightbox-thumb data-image-src="<?php echo esc_url(wp_get_attachment_url($image_id)); ?>" data-image-alt="<?php echo esc_attr(sprintf(__('%1$s — view %2$d', 'dakabrand'), $product->get_name(), $index + 1)); ?>" aria-label="<?php echo esc_attr(sprintf(__('Show image %1$d of %2$d', 'dakabrand'), $index + 1, count($image_ids))); ?>" aria-pressed="<?php echo 0 === $index ? 'true' : 'false'; ?>"><?php echo wp_get_attachment_image($image_id, 'woocommerce_thumbnail', false, array('alt' => '', 'loading' => 'lazy')); ?></button>
                 <?php endforeach; ?>
               </div>
             <?php endif; ?>
