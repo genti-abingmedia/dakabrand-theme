@@ -337,3 +337,21 @@ msgstr "Bli për Black Friday"
 
 msgid "Discover the Black Friday collection."
 msgstr "Zbulo koleksionin e Black Friday."
+
+msgid "Christmas"
+msgstr "Krishtlindje"
+
+msgid "Merry Christmas"
+msgstr "Gëzuar Krishtlindjet"
+
+msgid "Shop Christmas Gifts"
+msgstr "Bli dhurata për Krishtlindje"
+
+msgid "Season of giving"
+msgstr "Stina e dhuratave"
+
+msgid "Find the perfect gift for everyone on your list."
+msgstr "Gjej dhuratën perfekte për të gjithë të dashurit e tu."
+
+msgid "Catch Grumble"
+msgstr "Kape Grumble-in"

@@ -7,6 +7,12 @@ return array(
     'language' => 'sq_AL',
     'plural-forms' => 'nplurals=2; plural=n != 1;',
     'messages' => array(
+        'Christmas' => 'Krishtlindje',
+        'Catch Grumble' => 'Kape Grumble-in',
+        'Merry Christmas' => 'Gëzuar Krishtlindjet',
+        'Shop Christmas Gifts' => 'Bli dhurata për Krishtlindje',
+        'Season of giving' => 'Stina e dhuratave',
+        'Find the perfect gift for everyone on your list.' => 'Gjej dhuratën perfekte për të gjithë të dashurit e tu.',
         'Black Friday' => 'Black Friday',
         'Shop Black Friday' => 'Bli për Black Friday',
         'Discover the Black Friday collection.' => 'Zbulo koleksionin e Black Friday.',

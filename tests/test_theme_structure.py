@@ -106,7 +106,7 @@ class ThemeStructureTests(unittest.TestCase):
         seo = self.read("inc/seo-document.php")
 
         self.assertNotIn("filemtime(", functions)
-        for asset in ('assets/js/catalog.js', 'assets/css/main.css', 'assets/css/black-friday.css'):
+        for asset in ('assets/js/catalog.js', 'assets/css/main.css', 'assets/css/christmas.css', 'assets/js/christmas.js'):
             self.assertIn("'" + asset + "'", seo)
         self.assertIn("add_query_arg('ver', md5_file(get_template_directory() . '/' . $asset), $url)", seo)
         self.assertIn("md5_file(get_template_directory() . '/assets/js/catalog.js')", functions)
@@ -241,37 +241,42 @@ class ThemeStructureTests(unittest.TestCase):
         self.assertNotIn("elementor", shell.lower())
         self.assertNotIn("font-awesome", shell.lower())
 
-    def test_front_page_is_a_black_friday_campaign(self) -> None:
+    def test_front_page_is_a_christmas_campaign(self) -> None:
         functions = self.read("functions.php")
         render_api = self.read("inc/render-api.php")
         front_page = self.read("template-parts/views/front-page.php")
 
         self.assertIn("staticbridge_is_immersive_front_page", functions)
         self.assertIn("set_query_var('staticbridge_view', $view)", render_api)
-        self.assertIn('class="black-friday-home"', front_page)
-        self.assertIn("black-friday-clothing-desktop.png", front_page)
-        self.assertIn("black-friday-clothing-mobile.png", front_page)
-        self.assertNotIn("black-friday-home__photos", front_page)
+        self.assertIn('class="christmas-home"', front_page)
         self.assertIn("staticbridge_department_page_url('woman')", front_page)
         self.assertIn("staticbridge_department_page_url('man')", front_page)
-        self.assertIn("/product-category/black-friday/", front_page)
-        self.assertIn("Shop Black Friday", front_page)
+        self.assertIn("home_url(DAKABRAND_CHRISTMAS_URL)", front_page)
+        self.assertIn("Shop Christmas Gifts", front_page)
+        self.assertNotIn("Shop Black Friday", front_page)
         self.assertNotIn("data-gateway-switcher", front_page)
         self.assertNotIn('href="#home-', front_page)
         self.assertNotIn("WP_Query", front_page)
 
-    def test_black_friday_replaces_active_halloween_assets(self) -> None:
+    def test_christmas_replaces_active_black_friday_assets(self) -> None:
         render_api = self.read("inc/render-api.php")
         assets = self.read("inc/seo-document.php")
         checkout = self.read("template-parts/views/checkout.php")
-        self.assertIn("body_class('black-friday-theme')", render_api)
-        self.assertIn("assets/css/black-friday.css", assets)
+        header = self.read("header.php")
+        self.assertIn("body_class('christmas-theme')", render_api)
+        self.assertIn("template-parts/components/christmas-snow", render_api)
+        self.assertIn("template-parts/components/christmas-heist", render_api)
+        self.assertIn("assets/css/christmas.css", assets)
+        self.assertIn("assets/js/christmas.js", assets)
         self.assertNotIn("halloween", render_api + assets + checkout)
+        self.assertNotIn("black-friday", render_api + assets + header)
         self.assertIn("define('DAKABRAND_SHOW_BLACK_FRIDAY_PRODUCTS', true)", self.read("config.php"))
+        self.assertIn("define('DAKABRAND_CHRISTMAS_URL', '/shop/')", self.read("config.php"))
         for view in ("man", "woman"):
             source = self.read(f"template-parts/views/{view}.php")
-            self.assertIn("/product-category/black-friday/", source)
-            self.assertIn("Shop Black Friday", source)
+            self.assertIn("DAKABRAND_CHRISTMAS_URL", source)
+            self.assertIn("Shop Christmas Gifts", source)
+            self.assertNotIn("black-friday", source)
             self.assertNotIn("halloween", source.lower())
 
     def test_theme_uses_a_global_broken_image_fallback(self) -> None:

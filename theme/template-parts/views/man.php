@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
 }
 
 $man_categories = array(
-    __('Black Friday', 'dakabrand') => '/product-category/black-friday/',
+    __('Christmas', 'dakabrand') => DAKABRAND_CHRISTMAS_URL,
     __('New', 'dakabrand')      => '/product-category/man/',
     __('Puffers', 'dakabrand')  => '/product-category/man/clothing-man/?categories=jackets-man%3AJackets&page=1&limit=20&keyword=Puffer',
     __('Sneakers', 'dakabrand') => '/product-category/man/?categories=shoes-man%3ASHOES',
@@ -43,14 +43,15 @@ $man_collections = array(
 <main id="main" class="man-landing" data-static-view="man">
     <h1 class="screen-reader-text"><?php esc_html_e('Man', 'dakabrand'); ?></h1>
 
-    <section class="man-hero black-friday-hero" aria-label="<?php esc_attr_e('Black Friday', 'dakabrand'); ?>">
+    <section class="man-hero christmas-hero" aria-label="<?php esc_attr_e('Christmas', 'dakabrand'); ?>">
         <picture class="man-hero__media">
             <img src="<?php echo esc_url(staticbridge_resize_image_url(get_template_directory_uri() . '/assets/images/man-editorial-primary.jpg', 1000, 1000)); ?>" width="1000" height="1000" alt="" fetchpriority="high">
         </picture>
-        <div class="black-friday-hero__copy">
-            <h2 class="black-friday-hero__title"><?php esc_html_e('Black Friday', 'dakabrand'); ?></h2>
-            <p><?php esc_html_e('Discover the Black Friday collection.', 'dakabrand'); ?></p>
-            <a class="black-friday-button black-friday-button--primary" href="<?php echo esc_url(home_url('/product-category/black-friday/')); ?>"><?php esc_html_e('Shop Black Friday', 'dakabrand'); ?></a>
+        <div class="christmas-hero__copy">
+            <p class="christmas-hero__eyebrow"><?php esc_html_e('Season of giving', 'dakabrand'); ?></p>
+            <h2 class="christmas-hero__title"><?php esc_html_e('Merry Christmas', 'dakabrand'); ?></h2>
+            <p><?php esc_html_e('Find the perfect gift for everyone on your list.', 'dakabrand'); ?></p>
+            <a class="christmas-button christmas-button--primary" href="<?php echo esc_url(home_url(DAKABRAND_CHRISTMAS_URL)); ?>"><?php esc_html_e('Shop Christmas Gifts', 'dakabrand'); ?></a>
         </div>
     </section>
 

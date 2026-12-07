@@ -1,0 +1,277 @@
+/* Christmas campaign. Loaded after the base and catalog styles. */
+body.christmas-theme {
+    color-scheme: dark;
+    --christmas-bg: #0b1a14;
+    --christmas-surface: #11261d;
+    --christmas-raised: #1b3529;
+    --christmas-text: #fbf7ee;
+    --christmas-muted: #c4cfc6;
+    --christmas-line: #2f4d3f;
+    --christmas-accent: #e7c56b;
+    --christmas-accent-hover: #f2d88f;
+    --christmas-ink: #0b1a14;
+    --christmas-error: #ff9ca8;
+    --christmas-red: #a51d2d;
+    --christmas-red-hover: #c22a3b;
+    --brand-muted: var(--christmas-muted);
+    --brand-line: var(--christmas-line);
+    --brand-soft: var(--christmas-raised);
+    color: var(--christmas-text);
+    background: var(--christmas-bg);
+}
+.christmas-theme :is(button, input, select, textarea) { color: inherit; accent-color: var(--christmas-accent); }
+.christmas-theme :is(a, button, input, select, textarea, summary):focus-visible { outline: 2px solid var(--christmas-accent); outline-offset: 3px; }
+.christmas-theme ::selection { color: var(--christmas-ink); background: var(--christmas-accent); }
+.christmas-theme :is(.site-header, .site-footer, .offcanvas, .site-navigation__menu .sub-menu, .fashion-mega-menu, .site-search__form, .catalog-filters, .catalog-filters__footer, .catalog-sort__menu, .product-dialog, .checkout-dialog, .checkout-confirmation, .contact-page__map-label) {
+    color: var(--christmas-text);
+    background: var(--christmas-surface);
+    border-color: var(--christmas-line);
+}
+.christmas-theme .announcement-bar { background: var(--christmas-red); color: #fff; }
+.christmas-theme .announcement-bar__track a { color: #fff; }
+.christmas-theme .site-promo { color: var(--christmas-muted); }
+.christmas-theme .site-branding :is(.custom-logo, .site-brand img) { filter: brightness(0) invert(1); }
+.christmas-theme :is(.fashion-navigation a, .fashion-mega-menu__groups a, .site-navigation__menu a, .site-navigation__menu .sub-menu a, .mobile-navigation__menu a, .mobile-navigation__menu .sub-menu a, .header-action, .man-category-nav a, .site-footer__legal a, .information-page__content, .information-page__content :is(h2, h3, h4), .contact-page__details :is(address, p)) { color: var(--christmas-text); }
+.christmas-theme .fashion-navigation__department { color: var(--christmas-muted) !important; }
+.christmas-theme :is(.fashion-navigation__department.is-current, .fashion-navigation__department:hover, .fashion-navigation__department:focus-visible) { color: var(--christmas-accent) !important; }
+.christmas-theme :is(.fashion-navigation__department::after, .fashion-navigation__links > a::after) { background: var(--christmas-accent); }
+.christmas-theme :is(.header-action:hover, .header-action:focus-visible, .site-navigation__menu .sub-menu a:hover, .site-navigation__menu .sub-menu a:focus-visible) { color: var(--christmas-accent); background: var(--christmas-raised); }
+.christmas-theme :is(.fashion-mega-menu__groups a:hover, .fashion-mega-menu__groups a:focus-visible, .site-search[open] > summary) { color: var(--christmas-accent); }
+.christmas-theme :is(.language-switcher button, .site-search__form button) { color: var(--christmas-text); }
+.christmas-theme :is(.language-switcher [aria-current="true"], .language-switcher button:hover) { color: var(--christmas-accent); }
+.christmas-theme .cart-count { color: var(--christmas-ink); background: var(--christmas-accent); }
+.christmas-theme .btn-close { filter: invert(1) grayscale(1); }
+
+.christmas-theme :is(.man-category-nav a, .man-collection__cta) { border-color: var(--christmas-line); }
+.christmas-theme :is(.man-category-nav a:hover, .man-category-nav a:focus-visible, .man-collection__cta) { color: var(--christmas-ink); background: var(--christmas-accent); border-color: var(--christmas-accent); }
+.christmas-theme :is(.man-collection__cta:hover, .man-collection__cta:focus-visible) { color: var(--christmas-ink); background: var(--christmas-accent-hover); }
+.christmas-theme :is(.man-product-grid .product-card h2, .product-breadcrumb [aria-current], .product-detail__rating, .product-detail__sku span, .product-detail__accordion summary, .product-detail__accordion-content h3, .product-attributes dt, .cart-item__title, .cart-item__price ins, .cart-page__continue, .checkout-form__different, .checkout-order > a, .checkout-confirmation__total--grand) { color: var(--christmas-text); }
+.christmas-theme :is(.product-detail__accordion-content, .information-page__content, .catalog-facet__option) { color: #d8e0d9; }
+.christmas-theme :is(.product-detail__summary .product-price ins, .catalog-heading__eyebrow, .catalog-card__price, .catalog-card__price strong, .catalog-category-tree__row:has(input:checked) .catalog-facet__option) { color: var(--christmas-accent); }
+.christmas-theme .storefront-product-card__details { color: var(--christmas-text); }
+.christmas-theme .storefront-product-card__price strong { color: var(--christmas-accent); }
+.christmas-theme :is(.storefront-product-card__badge, .storefront-product-card__stock) { color: var(--christmas-ink); background: var(--christmas-accent); }
+.christmas-theme :is(.catalog-heading h1, .catalog-breadcrumb, .catalog-view-button:hover, .catalog-view-button[aria-pressed="true"], .catalog-pagination a, .catalog-pagination span, .catalog-category-tree__toggle, .catalog-sort__menu button) { color: var(--christmas-text); }
+.christmas-theme .catalog-view-button { color: var(--christmas-muted); }
+.christmas-theme .catalog-toolbar { background: var(--christmas-bg); }
+.christmas-theme .catalog-facet { padding: 1rem; }
+.christmas-theme :is(.catalog-sort, .catalog-filter-toggle) { color: var(--christmas-text); background: var(--christmas-surface); border-color: var(--christmas-line); }
+.christmas-theme .catalog-filter-toggle::before { background: var(--christmas-accent); }
+.christmas-theme :is(.catalog-card, .catalog-loading__card, .product-detail__payment, .cart-page__summary, .cart-page__empty, .checkout-page__empty, .checkout-payment-method, .product-dialog__close, .checkout-dialog__close) { color: var(--christmas-text); background: var(--christmas-surface); border-color: var(--christmas-line); }
+.christmas-theme :is(.catalog-skeleton, .checkout-skeleton) { background: #24402f; animation: none; }
+.christmas-theme :is(.catalog-sort__trigger, .catalog-active button, .catalog-filters__footer button, .product-option__choice, .product-option select, .contact-form__field :is(input, textarea), .checkout-form__grid :is(input, select), .checkout-dialog :is(input, select, textarea), .product-dialog :is(input, textarea), .catalog-toolbar__search input, .site-search__form input) {
+    color: var(--christmas-text);
+    background: var(--christmas-bg);
+    border-color: var(--christmas-line);
+}
+.christmas-theme .contact-form--wpforms .wpforms-field :is(input, textarea) { color: var(--christmas-text); background: var(--christmas-bg); border-color: var(--christmas-line); }
+.christmas-theme :is(input, textarea)::placeholder { color: var(--christmas-muted); opacity: 1; }
+.christmas-theme :is(.product-quantity input, .cart-item__quantity input, .newsletter-form input, .newsletter-form button, .footer-column__toggle) { color: var(--christmas-text); }
+.christmas-theme .product-quantity input { background: transparent; }
+.christmas-theme :is(.product-quantity, .cart-item__controls, .cart-drawer__checkout + button, .fashion-navigation__departments, .checkout-payment-method, .checkout-order__shipping, .newsletter-form__field) { border-color: var(--christmas-line); }
+.christmas-theme .cart-drawer__checkout + button { color: var(--christmas-text); background: transparent; }
+.christmas-theme .product-stock-indicator.is-danger { --stock-indicator-color: #ff9ca8; }
+.christmas-theme .product-stock-indicator.is-warning { --stock-indicator-color: #ffc277; }
+.christmas-theme .product-stock-indicator.is-success { --stock-indicator-color: #9cddb7; }
+.christmas-theme .product-stock-indicator__track { background: var(--christmas-raised); }
+.christmas-theme :is(.product-option__choice:hover, .product-option__choice:focus-visible, .product-option select:hover, .product-gallery__thumb.is-active, .catalog-sort.is-open .catalog-sort__trigger, .catalog-sort__trigger:hover, .catalog-active button:hover, .checkout-form__grid input:focus, .checkout-form__grid select:focus) { border-color: var(--christmas-accent); }
+.christmas-theme :is(.product-option__choice.is-selected, .catalog-facet--box .catalog-facet__option:has(input:checked), .catalog-pagination [aria-current="page"], .catalog-pagination a:hover, .catalog-sort__menu button:hover, .catalog-sort__menu button:focus-visible, .catalog-category-tree__toggle[aria-expanded="true"]) { color: var(--christmas-ink); background: var(--christmas-accent); border-color: var(--christmas-accent); }
+.christmas-theme .product-option__choice--swatch.is-selected { background: var(--christmas-bg); }
+.christmas-theme .product-option__choice:disabled { color: #8fa197; background: #13281f; border-color: #2a4538; }
+.christmas-theme :is(.catalog-category-tree__row:has(input:checked), .catalog-category-tree__row:hover, .catalog-category-tree__toggle:hover, .checkout-shipping-rate:hover, .checkout-shipping-rate:has(input:checked)) { background: var(--christmas-raised); border-color: var(--christmas-accent); }
+.christmas-theme :is(.catalog-facet__count, .man-product-grid .product-card__category, .man-fallback-product .product-card__link p) { color: var(--christmas-muted); }
+.christmas-theme :is(.product-detail .add-to-cart-button, .product-detail__buy-now, .contact-form button[type="submit"], .cart-drawer__checkout, .cart-drawer__empty a, .cart-page__checkout, .cart-page__empty a, .checkout-form__submit, .checkout-dialog__action, .checkout-page__empty a, .checkout-confirmation__cta, .catalog-status button, .catalog-filters__footer button:last-child) { color: var(--christmas-ink); background: var(--christmas-accent); border-color: var(--christmas-accent); }
+.christmas-theme :is(.product-detail .add-to-cart-button:hover, .product-detail__buy-now:hover, .contact-form button[type="submit"]:hover, .cart-drawer__checkout:hover, .cart-page__checkout:hover, .cart-page__empty a:hover, .checkout-form__submit:hover, .checkout-dialog__action:hover, .checkout-page__empty a:hover, .checkout-confirmation__cta:hover) { color: var(--christmas-ink); background: var(--christmas-accent-hover); }
+.christmas-theme :is(.cart-page__continue:hover, .cart-page__continue:focus-visible, .product-detail__contact-fallback, .product-detail__contact-fallback:hover) { color: var(--christmas-text); background: var(--christmas-raised); }
+.christmas-theme :is(.catalog-card__badge, .catalog-card__stock, .product-detail__discount, .product-detail__new) { color: var(--christmas-ink); background: var(--christmas-accent); }
+.christmas-theme :is(.product-detail__preorder, .product-detail__sold-out) { color: #ffe6e8; background: #7c2637; }
+.christmas-theme :is(.contact-form__status.is-error, .cart-add-status.is-error, .newsletter-form__status.is-error, .checkout-dialog .checkout-dialog__error, .contact-form__field label span, .checkout-form__grid label span) { color: var(--christmas-error); }
+.christmas-theme :is(.cart-drawer__status, .cart-page__status) { color: #b7ecc9; background: #183026; }
+.christmas-theme :is(.cart-drawer__status.is-error, .cart-page__status.is-error) { color: var(--christmas-error); background: #3d1e2a; }
+.christmas-theme :is(.contact-form__status, .product-dialog__status, .checkout-confirmation__total--discount) { color: #b7ecc9; }
+.christmas-theme .checkout-confirmation__mark { position: relative; color: var(--christmas-accent); background: var(--christmas-raised); isolation: isolate; }
+.christmas-theme .checkout-confirmation__number { color: var(--christmas-text); }
+.christmas-theme .checkout-confirmation__receipt { border-color: var(--christmas-line); }
+.christmas-theme .checkout-snackbar { color: var(--christmas-text); background: var(--christmas-raised); }
+.christmas-theme .checkout-snackbar.is-error { color: var(--christmas-error); background: #3d1e2a; }
+.christmas-theme :is(.product-gallery__arrow, .product-gallery__expand, .product-gallery__counter) { color: #181019; }
+.christmas-theme .product-detail__whatsapp { color: #fff; background: #17683c; }
+.christmas-theme .product-detail__whatsapp:is(:hover, :focus-visible) { color: #fff; background: #1d7c47; }
+.christmas-theme .product-gallery__stage.has-image-error,
+.christmas-theme .product-gallery__stage.has-image-error::after { background: var(--christmas-surface); }
+.christmas-theme .product-gallery__stage.has-image-error::after { color: var(--christmas-muted); }
+.christmas-theme :is(.product-detail__payment .payment-mark, .checkout-payment-method__western-union) { color-scheme: light; }
+.christmas-theme :is(.site-footer__legal a:hover, .site-footer__legal a:focus-visible, .footer-menu a:hover, .footer-menu a:focus-visible, .footer-social__links a:hover, .footer-social__links a:focus-visible, .product-breadcrumb a:hover, .product-detail__policy-link:hover, .product-dialog__networks a:hover, .product-dialog__networks a:focus-visible) { color: var(--christmas-accent); }
+
+.christmas-theme .language-switcher--gateway { color: #fff; background: var(--christmas-surface); border: 1px solid var(--christmas-line); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.christmas-theme .mobile-tabs { color: var(--christmas-text); background: var(--christmas-surface); border-color: var(--christmas-line); }
+.christmas-theme .mobile-tabs > a { color: var(--christmas-muted); }
+.christmas-theme .mobile-tabs > :is(a:hover, a:focus-visible, a.is-active) { color: #fff; }
+.christmas-theme .mobile-tabs__primary { color: #fff !important; }
+.christmas-theme .mobile-tabs__primary-icon { color: #fff; background: var(--christmas-red); border-color: var(--christmas-surface); }
+.christmas-theme .mobile-tabs__primary:is(:hover, :focus-visible, .is-active) .mobile-tabs__primary-icon { color: #fff; background: var(--christmas-red-hover); }
+.christmas-theme .mobile-tabs__primary-icon .christmas-gift { stroke: none; }
+.christmas-theme .mobile-tabs__primary-icon .christmas-gift__box { fill: currentColor; }
+.christmas-theme .mobile-tabs__primary-icon :is(.christmas-gift__ribbon, .christmas-gift__bow) { fill: var(--christmas-accent); }
+.christmas-theme .checkout-confirmation__mark { color: var(--christmas-accent); }
+.christmas-theme .checkout-confirmation__mark svg { width: 3rem; height: 3rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.christmas-theme .site-promo__inner p { color: var(--christmas-text); }
+.christmas-theme .site-promo__inner p a { color: var(--christmas-accent); }
+
+/* Homepage campaign: photographic background with a warm evergreen wash. */
+.christmas-home { position: relative; isolation: isolate; min-height: 100svh; display: grid; place-items: center; overflow: hidden; background: var(--christmas-bg); color: #fff; }
+.christmas-home__background { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+.christmas-home__background img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: sepia(.25) saturate(1.2) brightness(.8); }
+.christmas-home::before { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(11, 26, 20, .55) 0%, rgba(11, 26, 20, .25) 55%, rgba(122, 18, 32, .35) 100%), linear-gradient(180deg, rgba(11, 26, 20, .15), rgba(11, 26, 20, .6)); content: ""; }
+.christmas-home__content { width: min(100%, 72rem); padding: 6rem 2rem; text-align: center; }
+.christmas-home__brand { margin: 0 0 1.25rem; font-size: .9rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.christmas-home__ornament { display: block; width: 3rem; height: 3rem; margin: 0 auto 1.25rem; color: var(--christmas-accent); }
+.christmas-home__eyebrow { margin: 0 0 .75rem; color: var(--christmas-accent); font-size: .95rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
+.christmas-home h1 { margin: 0; font-size: clamp(3.25rem, 9vw, 8rem); font-weight: 800; line-height: .95; text-transform: uppercase; text-wrap: balance; text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
+.christmas-home__intro { max-width: 32rem; margin: 1.75rem auto 2rem; color: #f4efe2; font-size: 1.1rem; line-height: 1.6; text-wrap: pretty; }
+.christmas-home__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: min(100%, 30rem); margin-inline: auto; }
+.christmas-button { display: flex; min-height: 3.5rem; align-items: center; justify-content: center; padding: 1rem; border: 1px solid var(--christmas-accent); color: #fff; background: rgba(11, 26, 20, .55); text-align: center; text-decoration: none; font-weight: 600; transition: background-color .2s ease, color .2s ease; }
+.christmas-button:hover, .christmas-button:focus-visible { color: var(--christmas-ink); background: var(--christmas-accent); }
+.christmas-button--primary { grid-column: 1 / -1; color: #fff; background: var(--christmas-red); border-color: var(--christmas-red); }
+.christmas-button--primary:hover, .christmas-button--primary:focus-visible { color: #fff; background: var(--christmas-red-hover); border-color: var(--christmas-red-hover); }
+
+/* Department heroes. */
+.christmas-hero.man-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 34rem; background: linear-gradient(135deg, var(--christmas-bg) 0%, #14301f 60%, #3a1018 100%); }
+.christmas-hero .man-hero__media { position: relative; min-height: 34rem; grid-column: 2; grid-row: 1; }
+.christmas-hero .man-hero__media::after { content: none; }
+.christmas-hero .man-hero__media img { height: 100%; animation: none; }
+.christmas-hero__copy { grid-column: 1; grid-row: 1; align-self: center; padding: clamp(2rem, 5vw, 6rem); }
+.christmas-hero__eyebrow { margin: 0 0 .75rem; color: var(--christmas-accent); font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
+.christmas-hero__title { margin: 0; font-size: clamp(3rem, 6vw, 6rem); font-weight: 800; line-height: .95; text-transform: uppercase; text-wrap: balance; }
+.christmas-hero__copy > p:not(.christmas-hero__eyebrow) { margin: 1.5rem 0 2rem; color: var(--christmas-muted); text-wrap: pretty; }
+.christmas-hero__copy .christmas-button { max-width: 24rem; }
+
+/* Decorative snowfall: inert, capped density, transform/opacity only. */
+.christmas-snow { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+.christmas-snow span { position: absolute; top: -2rem; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: 0; filter: blur(.5px); animation: christmas-snow-fall var(--d) linear var(--delay) infinite; }
+.christmas-snow span:nth-child(1) { --x: 4%; --s: 5px; --d: 14s; --delay: -2s; }
+.christmas-snow span:nth-child(2) { --x: 11%; --s: 3px; --d: 18s; --delay: -9s; }
+.christmas-snow span:nth-child(3) { --x: 19%; --s: 6px; --d: 16s; --delay: -5s; }
+.christmas-snow span:nth-child(4) { --x: 27%; --s: 4px; --d: 20s; --delay: -14s; }
+.christmas-snow span:nth-child(5) { --x: 35%; --s: 3px; --d: 15s; --delay: -1s; }
+.christmas-snow span:nth-child(6) { --x: 43%; --s: 5px; --d: 19s; --delay: -11s; }
+.christmas-snow span:nth-child(7) { --x: 52%; --s: 4px; --d: 17s; --delay: -7s; }
+.christmas-snow span:nth-child(8) { --x: 60%; --s: 6px; --d: 21s; --delay: -16s; }
+.christmas-snow span:nth-child(9) { --x: 68%; --s: 3px; --d: 14s; --delay: -4s; }
+.christmas-snow span:nth-child(10) { --x: 76%; --s: 5px; --d: 18s; --delay: -12s; }
+.christmas-snow span:nth-child(11) { --x: 84%; --s: 4px; --d: 16s; --delay: -8s; }
+.christmas-snow span:nth-child(12) { --x: 92%; --s: 6px; --d: 20s; --delay: -3s; }
+.christmas-snow span:nth-child(13) { --x: 97%; --s: 3px; --d: 17s; --delay: -13s; }
+.christmas-snow span:nth-child(14) { --x: 48%; --s: 3px; --d: 22s; --delay: -18s; }
+@keyframes christmas-snow-fall {
+    0% { opacity: 0; transform: translate3d(0, 0, 0); }
+    8% { opacity: .55; }
+    50% { transform: translate3d(1.5rem, 50vh, 0); }
+    92% { opacity: .55; }
+    100% { opacity: 0; transform: translate3d(-1rem, 102vh, 0); }
+}
+.christmas-theme:has(dialog[open], .offcanvas.show, .offcanvas.showing, .offcanvas.hiding, .modal.show, .catalog-filters.is-open, .product-lightbox:not([hidden]), .site-search[open]) .christmas-snow,
+.christmas-snow[data-paused] { visibility: hidden; }
+.christmas-theme:has(dialog[open], .offcanvas.show, .offcanvas.showing, .offcanvas.hiding, .modal.show, .catalog-filters.is-open, .product-lightbox:not([hidden]), .site-search[open]) .christmas-snow span,
+.christmas-snow[data-paused] span { animation-play-state: paused; }
+
+@media (max-width: 991.98px) {
+    .christmas-theme .catalog-filters .catalog-facet { padding: .75rem 0; }
+    .christmas-theme .catalog-filters .catalog-category-tree__toggle { color: var(--christmas-text); background: transparent; border-color: transparent; border-radius: var(--control-radius); }
+    .christmas-theme .catalog-filters .catalog-category-tree__row .catalog-category-tree__toggle:is(:hover, :focus-visible, [aria-expanded="true"]) { color: var(--christmas-text); background: var(--christmas-raised); border-color: var(--christmas-line); }
+    .christmas-home { min-height: calc(100svh - var(--mobile-toolbar-height) - 1.4rem - env(safe-area-inset-bottom)); }
+    .christmas-home__background img { object-position: center top; }
+    .christmas-hero.man-hero, .christmas-hero .man-hero__media { min-height: 28rem; }
+    .christmas-snow span:nth-child(n+9) { display: none; }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .christmas-home__background img { object-position: center; }
+}
+@media (max-width: 767.98px) {
+    .christmas-home__content { padding: 5rem 1.25rem 3rem; }
+    .christmas-home h1 { font-size: clamp(3.25rem, 15vw, 6rem); }
+    .christmas-home__intro { font-size: 1rem; }
+    .christmas-hero.man-hero { grid-template-columns: 1fr; }
+    .christmas-hero .man-hero__media { grid-column: 1; grid-row: 2; min-height: 0; aspect-ratio: 4 / 3; }
+    .christmas-hero__copy { padding: 3rem 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .christmas-snow { display: none; }
+    .christmas-snow span { animation: none; }
+    .christmas-button { transition: none; }
+}
+
+/* Bottom-left heist: a tree, presents, and one small thief. */
+.christmas-heist { --heist-tree: 64px; --heist-target: 84px; --heist-sneak: 6500ms; --heist-climb: 4500ms; position: fixed; left: 0; bottom: 0; z-index: 1010; pointer-events: none; }
+.christmas-heist__corner { position: absolute; left: 0; bottom: 0; width: 220px; height: 110px; overflow: hidden; }
+.christmas-heist__tree { position: absolute; left: 14px; bottom: 4px; z-index: 2; width: var(--heist-tree); height: auto; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .35)); }
+.christmas-heist__presents { position: absolute; left: calc(14px + var(--heist-tree) * .72); bottom: 4px; z-index: 3; width: calc(var(--heist-tree) * .78); height: auto; transition: opacity 600ms ease, transform 600ms ease; }
+.christmas-heist__corner[data-robbed] .christmas-heist__presents { opacity: 0; transform: translateY(6px); transition: none; }
+
+.christmas-thief { position: absolute; left: 0; bottom: 2px; z-index: 1; width: 44px; height: 59px; padding: 0; border: 0; background: transparent; cursor: pointer; pointer-events: none; transform: translate3d(-52px, 0, 0); touch-action: manipulation; }
+.christmas-thief[hidden] { display: none; }
+.christmas-thief__sprite { display: block; width: 100%; height: 100%; overflow: visible; }
+.christmas-thief__loot { display: none; }
+.christmas-heist__corner[data-robbed] .christmas-thief__loot { display: inline; }
+.christmas-thief :is(.christmas-thief__leg, .christmas-thief__arm) { transform-box: fill-box; }
+.christmas-thief__leg { transform-origin: 50% 0; }
+.christmas-thief__arm--front { transform-origin: 0 50%; }
+.christmas-thief__arm--back { transform-origin: 100% 0; }
+.christmas-thief__scarf { transform-box: fill-box; transform-origin: 100% 0; animation: christmas-scarf 900ms ease-in-out infinite alternate; }
+.christmas-heist:is([data-state="sneaking"], [data-state="grabbing"]) .christmas-thief { z-index: 4; pointer-events: auto; }
+.christmas-heist[data-state="fleeing"] .christmas-thief { z-index: 4; }
+
+/* Every phase is a keyframe animation (not a transition), so each one
+   starts from its own first frame even right after the thief is unhidden. */
+
+/* Walk: tiptoe in from the left edge, behind the tree, then bolt back out. */
+.christmas-heist[data-route="walk"][data-state="sneaking"] .christmas-thief { animation: christmas-walk-in var(--heist-sneak) cubic-bezier(.45, .05, .55, .95) both; }
+.christmas-heist[data-route="walk"][data-state="sneaking"] .christmas-thief__sprite { animation: christmas-tiptoe 700ms ease-in-out infinite alternate; }
+.christmas-heist[data-route="walk"][data-state="sneaking"] .christmas-thief__leg--back { animation: christmas-step 700ms ease-in-out infinite alternate; }
+.christmas-heist[data-route="walk"][data-state="sneaking"] .christmas-thief__leg--front { animation: christmas-step 700ms ease-in-out infinite alternate-reverse; }
+.christmas-heist[data-route="walk"][data-state="grabbing"] .christmas-thief { animation: christmas-walk-grab 200ms ease-out both; }
+.christmas-heist[data-route="walk"][data-state="fleeing"] .christmas-thief { animation: christmas-walk-flee 260ms cubic-bezier(.6, 0, 1, .4) both; }
+.christmas-heist[data-route="walk"][data-state="fleeing"] .christmas-thief__sprite { transform: scaleX(-1) rotate(-12deg); }
+@keyframes christmas-walk-in { from { transform: translate3d(-52px, 0, 0); } to { transform: translate3d(var(--heist-target), 0, 0); } }
+@keyframes christmas-walk-grab { from { transform: translate3d(var(--heist-target), 0, 0); } to { transform: translate3d(var(--heist-target), 3px, 0); } }
+@keyframes christmas-walk-flee { from { transform: translate3d(var(--heist-target), 3px, 0); } to { transform: translate3d(-90px, -6px, 0); } }
+
+/* Climb: hands and head appear over the bottom edge, he checks the coast is
+   clear, hauls himself up, then drops straight back down with the loot. */
+.christmas-heist[data-route="climb"] .christmas-thief { transform: translate3d(var(--heist-target), 110%, 0); }
+.christmas-heist[data-route="climb"][data-state="sneaking"] .christmas-thief { animation: christmas-climb-in var(--heist-climb) linear both; }
+.christmas-heist[data-route="climb"][data-state="sneaking"] .christmas-thief__sprite { animation: christmas-heave 560ms ease-in-out infinite alternate; }
+.christmas-heist[data-route="climb"][data-state="sneaking"] .christmas-thief__arm--front { animation: christmas-reach-front 560ms ease-in-out infinite alternate; }
+.christmas-heist[data-route="climb"][data-state="sneaking"] .christmas-thief__arm--back { animation: christmas-reach-back 560ms ease-in-out infinite alternate-reverse; }
+.christmas-heist[data-route="climb"][data-state="sneaking"] .christmas-thief__leg--back { animation: christmas-kick 560ms ease-in-out infinite alternate; }
+.christmas-heist[data-route="climb"][data-state="sneaking"] .christmas-thief__leg--front { animation: christmas-kick 560ms ease-in-out infinite alternate-reverse; }
+.christmas-heist[data-route="climb"][data-state="grabbing"] .christmas-thief { animation: christmas-climb-grab 200ms ease-out both; }
+.christmas-heist[data-route="climb"][data-state="fleeing"] .christmas-thief { animation: christmas-climb-drop 220ms cubic-bezier(.6, 0, 1, .4) both; }
+@keyframes christmas-climb-in {
+    0% { transform: translate3d(var(--heist-target), 110%, 0); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+    28% { transform: translate3d(var(--heist-target), 62%, 0); animation-timing-function: ease-in-out; }
+    38% { transform: translate3d(var(--heist-target), 66%, 0); animation-timing-function: ease-in-out; }
+    50% { transform: translate3d(var(--heist-target), 60%, 0); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+    100% { transform: translate3d(var(--heist-target), 0, 0); }
+}
+@keyframes christmas-climb-grab { from { transform: translate3d(var(--heist-target), 0, 0); } to { transform: translate3d(var(--heist-target), -4px, 0); } }
+@keyframes christmas-climb-drop { from { transform: translate3d(var(--heist-target), -4px, 0); } to { transform: translate3d(var(--heist-target), 120%, 0); } }
+
+@keyframes christmas-tiptoe { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-3px) rotate(3deg); } }
+@keyframes christmas-step { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+@keyframes christmas-heave { from { transform: rotate(-3deg); } to { transform: translateY(-1.5px) rotate(3deg); } }
+@keyframes christmas-reach-front { from { transform: rotate(-55deg); } to { transform: rotate(-95deg); } }
+@keyframes christmas-reach-back { from { transform: rotate(60deg); } to { transform: rotate(100deg); } }
+@keyframes christmas-kick { from { transform: rotate(-20deg); } to { transform: rotate(12deg); } }
+@keyframes christmas-scarf { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+.christmas-theme:has(dialog[open], .offcanvas.show, .offcanvas.showing, .offcanvas.hiding, .modal.show, .catalog-filters.is-open, .product-lightbox:not([hidden]), .site-search[open]) .christmas-heist { visibility: hidden; }
+@media (max-width: 991.98px) {
+    .christmas-heist { --heist-tree: 46px; --heist-target: 58px; bottom: calc(var(--mobile-toolbar-height) + .9rem + env(safe-area-inset-bottom)); }
+    .christmas-heist__corner { width: 150px; height: 80px; }
+    .christmas-thief { width: 33px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .christmas-thief { display: none; }
+    .christmas-thief__scarf { animation: none; }
+    .christmas-heist__presents { transition: none; }
+}
