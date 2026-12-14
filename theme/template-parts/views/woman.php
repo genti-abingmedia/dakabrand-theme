@@ -34,7 +34,11 @@ $woman_collections = array(
             <p class="christmas-hero__eyebrow"><?php esc_html_e('Season of giving', 'dakabrand'); ?></p>
             <h2 class="christmas-hero__title"><?php esc_html_e('Merry Christmas', 'dakabrand'); ?></h2>
             <p><?php esc_html_e('Find the perfect gift for everyone on your list.', 'dakabrand'); ?></p>
-            <a class="christmas-button christmas-button--primary" href="<?php echo esc_url(home_url(DAKABRAND_CHRISTMAS_URL)); ?>"><?php esc_html_e('Shop Christmas Gifts', 'dakabrand'); ?></a>
+            <nav class="christmas-hero__actions" aria-label="<?php esc_attr_e('Choose a collection', 'dakabrand'); ?>">
+                <a class="christmas-button" href="<?php echo esc_url(home_url('/product-category/women/?stock_status=instock%3Ainstock')); ?>" data-stock-mode="instock"><?php esc_html_e('In Stock', 'dakabrand'); ?></a>
+                <a class="christmas-button" href="<?php echo esc_url(home_url('/product-category/women/?stock_status=onbackorder%3Aonbackorder')); ?>" data-stock-mode="preorder"><?php esc_html_e('Preorder', 'dakabrand'); ?></a>
+                <a class="christmas-button christmas-button--primary" href="<?php echo esc_url(home_url(DAKABRAND_CHRISTMAS_URL)); ?>"><?php esc_html_e('Christmas Gifts', 'dakabrand'); ?></a>
+            </nav>
         </div>
     </section>
 

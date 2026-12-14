@@ -191,10 +191,13 @@
         var storageKey = config.stockModeStorageKey || 'staticbridge_stock_mode_v1';
         var statuses = {
             preorder: 'onbackorder:onbackorder',
+            instock: 'instock:instock',
             available: 'instock:instock,outofstock:outofstock'
         };
+        // The Christmas collection always opens complete, whatever mode is saved.
+        var campaignPath = '/product-category/black-friday';
         var excludedPaths = [
-            '/cart', '/checkout', '/my-account', '/contact-us', '/privacy-policy',
+            campaignPath, '/cart', '/checkout', '/my-account', '/contact-us', '/privacy-policy',
             '/terms-conditions', '/refund-returns', '/wp-admin', '/wp-login.php'
         ];
 
@@ -245,7 +248,8 @@
 
         function currentStatus() {
             var params = new URLSearchParams(window.location.search);
-            return normalizedStatus(params.get('stock_status')) || savedStatus();
+            var explicit = normalizedStatus(params.get('stock_status'));
+            return explicit || (window.location.pathname.replace(/\/+$/, '') === campaignPath ? '' : savedStatus());
         }
 
         function refreshBadge() {

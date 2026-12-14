@@ -144,7 +144,7 @@ body.christmas-theme {
 .christmas-hero__eyebrow { margin: 0 0 .75rem; color: var(--christmas-accent); font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
 .christmas-hero__title { margin: 0; font-size: clamp(3rem, 6vw, 6rem); font-weight: 800; line-height: .95; text-transform: uppercase; text-wrap: balance; }
 .christmas-hero__copy > p:not(.christmas-hero__eyebrow) { margin: 1.5rem 0 2rem; color: var(--christmas-muted); text-wrap: pretty; }
-.christmas-hero__copy .christmas-button { max-width: 24rem; }
+.christmas-hero__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 30rem; }
 
 /* Decorative snowfall: inert, capped density, transform/opacity only. */
 .christmas-snow { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }

@@ -10,6 +10,8 @@ return array(
         'Christmas' => 'Krishtlindje',
         'Catch Grumble' => 'Kape Grumble-in',
         'Merry Christmas' => 'Gëzuar Krishtlindjet',
+        'Christmas Gifts' => 'Dhurata për Krishtlindje',
+        'In Stock' => 'Në stok',
         'Shop Christmas Gifts' => 'Bli dhurata për Krishtlindje',
         'Season of giving' => 'Stina e dhuratave',
         'Find the perfect gift for everyone on your list.' => 'Gjej dhuratën perfekte për të gjithë të dashurit e tu.',

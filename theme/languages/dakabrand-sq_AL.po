@@ -344,6 +344,12 @@ msgstr "Krishtlindje"
 msgid "Merry Christmas"
 msgstr "Gëzuar Krishtlindjet"
 
+msgid "Christmas Gifts"
+msgstr "Dhurata për Krishtlindje"
+
+msgid "In Stock"
+msgstr "Në stok"
+
 msgid "Shop Christmas Gifts"
 msgstr "Bli dhurata për Krishtlindje"
 

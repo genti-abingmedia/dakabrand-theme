@@ -88,3 +88,20 @@ test('storage failures do not prevent stock-mode URLs from being formed', () => 
     page.window.StaticBridgeStockMode.saveMode('preorder');
     assert.equal(page.window.StaticBridgeStockMode.inheritUrl('/product-category/man/').searchParams.has('stock_status'), false);
 });
+
+test('the Christmas collection opens complete after a stock mode was chosen', () => {
+    const page = fixture({ href: 'https://shop.test/product-category/black-friday/', storage: { 'stock-mode': 'onbackorder:onbackorder' } });
+    assert.equal(page.window.StaticBridgeStockMode.currentStatus(), '');
+    assert.equal(page.window.StaticBridgeStockMode.inheritUrl('/product-category/black-friday/').searchParams.has('stock_status'), false);
+    assert.equal(page.badge.hidden, true);
+    const cart = fixture({ href: 'https://shop.test/cart/', storage: { 'stock-mode': 'onbackorder:onbackorder' } });
+    assert.equal(cart.badge.hidden, false);
+    // Other collections keep the visitor's choice.
+    assert.equal(page.window.StaticBridgeStockMode.inheritUrl('/product-category/women/').searchParams.get('stock_status'), 'onbackorder:onbackorder');
+});
+
+test('the In Stock entry action browses only products in stock', () => {
+    const page = fixture();
+    page.window.StaticBridgeStockMode.saveMode('instock');
+    assert.equal(page.storage['stock-mode'], 'instock:instock');
+});

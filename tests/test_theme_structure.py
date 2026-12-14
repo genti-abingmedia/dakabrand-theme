@@ -275,7 +275,9 @@ class ThemeStructureTests(unittest.TestCase):
         for view in ("man", "woman"):
             source = self.read(f"template-parts/views/{view}.php")
             self.assertIn("DAKABRAND_CHRISTMAS_URL", source)
-            self.assertIn("Shop Christmas Gifts", source)
+            self.assertIn("'Christmas Gifts'", source)
+            self.assertIn('data-stock-mode="instock"', source)
+            self.assertIn('data-stock-mode="preorder"', source)
             self.assertNotIn("black-friday", source)
             self.assertNotIn("halloween", source.lower())
 
