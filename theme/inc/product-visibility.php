@@ -4,6 +4,14 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+/** Public category name: the Black Friday collection is presented as Christmas. */
+function staticbridge_category_label(WP_Term $term): string
+{
+    return 'product_cat' === $term->taxonomy && 'black-friday' === $term->slug
+        ? __('Christmas', 'dakabrand')
+        : $term->name;
+}
+
 /** Include child categories so staging a whole collection is consistent. */
 function staticbridge_hidden_product_category_slugs(): array
 {

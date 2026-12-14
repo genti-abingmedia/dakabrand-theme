@@ -77,11 +77,11 @@ function staticbridge_seo_breadcrumbs(): array
             if ($ancestor instanceof WP_Term) {
                 $url = get_term_link($ancestor);
                 if (!is_wp_error($url)) {
-                    $items[] = array('name' => $ancestor->name, 'url' => $url);
+                    $items[] = array('name' => staticbridge_category_label($ancestor), 'url' => $url);
                 }
             }
         }
-        $items[] = array('name' => $term->name, 'url' => get_term_link($term));
+        $items[] = array('name' => staticbridge_category_label($term), 'url' => get_term_link($term));
         return $items;
     }
     return array();
@@ -116,7 +116,7 @@ function staticbridge_seo_document(): array
     } elseif (is_tax('product_cat')) {
         $term = get_queried_object();
         if ($term instanceof WP_Term) {
-            $title = $term->name . ' | ' . $site_name;
+            $title = staticbridge_category_label($term) . ' | ' . $site_name;
             $description = trim(wp_strip_all_tags(term_description($term)));
             $canonical = (string) get_term_link($term);
         }

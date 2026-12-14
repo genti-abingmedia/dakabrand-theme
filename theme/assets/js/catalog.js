@@ -117,6 +117,7 @@
 
     function filterOptionLabel(facet, option) {
         if (facet.slug === 'categories' && String(option.slug) === 'big-offer-women') return 'Big Offer (W)';
+        if (facet.slug === 'categories' && String(option.slug) === 'black-friday') return message('Christmas', 'Christmas');
         return titleCaseFilterLabel(option.label);
     }
 
@@ -470,7 +471,8 @@
             addImageFallback(image, link);
             link.appendChild(image);
         } else showNoImage(link);
-        if (category) link.appendChild(element('p', 'product-card__category', category.name || category.label || ''));
+        if (category) link.appendChild(element('p', 'product-card__category', String(category.slug) === 'black-friday'
+            ? message('Christmas', 'Christmas') : category.name || category.label || ''));
         link.appendChild(element('h2', '', product.name || message('product', 'Product')));
         card.appendChild(link);
         if (price.price > 0) {
@@ -906,7 +908,7 @@
 
         nodes.heading.textContent = keyword
             ? format(message('resultsFor', 'Results for “%s”'), keyword)
-            : defaultHeading;
+            : message(defaultHeading, defaultHeading);
         if (nodes.search) nodes.search.value = keyword || '';
 
         nodes.toolbar.hidden = false;

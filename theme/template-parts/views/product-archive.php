@@ -4,7 +4,9 @@ if (!defined('ABSPATH')) {
 }
 
 $is_category = is_tax('product_cat');
-$archive_title = $is_category ? single_term_title('', false) : __('Shop', 'dakabrand');
+$archive_title = $is_category && get_queried_object() instanceof WP_Term
+    ? staticbridge_category_label(get_queried_object())
+    : __('Shop', 'dakabrand');
 $archive_description = $is_category ? term_description() : '';
 $shop_url = home_url('/shop/');
 $breadcrumb_terms = [];
@@ -43,7 +45,7 @@ if ($breadcrumb_terms) {
                 <?php foreach ($breadcrumb_terms as $ancestor) : ?>
                     <?php $ancestor_url = get_term_link($ancestor); ?>
                     <?php if (!is_wp_error($ancestor_url)) : ?>
-                        <a href="<?php echo esc_url($ancestor_url); ?>"><?php echo esc_html($ancestor->name); ?></a>
+                        <a href="<?php echo esc_url($ancestor_url); ?>"><?php echo esc_html(staticbridge_category_label($ancestor)); ?></a>
                     <?php endif; ?>
                 <?php endforeach; ?>
             <?php endif; ?>

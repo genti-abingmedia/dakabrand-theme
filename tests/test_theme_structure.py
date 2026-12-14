@@ -271,7 +271,7 @@ class ThemeStructureTests(unittest.TestCase):
         self.assertNotIn("halloween", render_api + assets + checkout)
         self.assertNotIn("black-friday", render_api + assets + header)
         self.assertIn("define('DAKABRAND_SHOW_BLACK_FRIDAY_PRODUCTS', true)", self.read("config.php"))
-        self.assertIn("define('DAKABRAND_CHRISTMAS_URL', '/shop/')", self.read("config.php"))
+        self.assertIn("define('DAKABRAND_CHRISTMAS_URL', '/product-category/black-friday/')", self.read("config.php"))
         for view in ("man", "woman"):
             source = self.read(f"template-parts/views/{view}.php")
             self.assertIn("DAKABRAND_CHRISTMAS_URL", source)
