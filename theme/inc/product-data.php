@@ -27,6 +27,49 @@ function staticbridge_product_attribute_label(string $attribute_name): string
 }
 
 /**
+ * Return a sort key that orders size choices from smallest to largest.
+ *
+ * Letter sizes (XXS…XXXL, 2XL…5XL) come before numeric sizes (shoe sizes,
+ * waist sizes). Values that are not sizes keep their original order.
+ */
+function staticbridge_size_sort_key(string $label): ?array
+{
+    $normalized = strtoupper(trim(preg_replace('/\s+/', '', $label)));
+    $letters = array(
+        'XXXS' => 0, '3XS' => 0, 'XXS' => 1, '2XS' => 1, 'XS' => 2, 'S' => 3,
+        'M' => 4, 'L' => 5, 'XL' => 6, 'XXL' => 7, '2XL' => 7,
+        'XXXL' => 8, '3XL' => 8, 'XXXXL' => 9, '4XL' => 9, 'XXXXXL' => 10, '5XL' => 10,
+    );
+    if (isset($letters[$normalized])) {
+        return array(0, (float) $letters[$normalized]);
+    }
+    if (preg_match('/^\d+(?:[.,]\d+)?/', $normalized, $match)) {
+        return array(1, (float) str_replace(',', '.', $match[0]));
+    }
+    return null;
+}
+
+/**
+ * Order variation choices from the smallest size to the largest when every
+ * choice is a recognised size; otherwise keep WooCommerce's order.
+ */
+function staticbridge_sort_size_choices(array $choices): array
+{
+    $keys = array();
+    foreach ($choices as $index => $choice) {
+        $key = staticbridge_size_sort_key((string) $choice['label']);
+        if (null === $key) {
+            return $choices;
+        }
+        $keys[$index] = $key;
+    }
+    uksort($choices, static function ($a, $b) use ($keys) {
+        return ($keys[$a] <=> $keys[$b]) ?: ($a <=> $b);
+    });
+    return array_values($choices);
+}
+
+/**
  * Return the public, static-safe product data consumed by frontend JavaScript.
  */
 function staticbridge_product_data(WC_Product $product): array
@@ -62,7 +105,7 @@ function staticbridge_product_data(WC_Product $product): array
             $options[] = array(
                 'key'     => wc_variation_attribute_name($attribute_name),
                 'label'   => staticbridge_product_attribute_label($attribute_name),
-                'choices' => $choices,
+                'choices' => staticbridge_sort_size_choices($choices),
             );
         }
 
