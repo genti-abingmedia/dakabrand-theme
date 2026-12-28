@@ -34,6 +34,12 @@ function staticbridge_seo_current_page(): int
 
 function staticbridge_seo_has_noncanonical_query(): bool
 {
+    // Static generation runs in cron, admin or AJAX requests. Their query
+    // arguments (doing_wp_cron, action, nonce) do not belong to the page.
+    if (!did_action('template_redirect') || wp_doing_cron() || wp_doing_ajax() || is_admin()) {
+        return false;
+    }
+
     $allowed = array('paged', 'page');
     foreach (array_keys($_GET) as $key) {
         if (!in_array((string) $key, $allowed, true)) {
