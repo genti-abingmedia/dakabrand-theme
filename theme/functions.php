@@ -543,7 +543,10 @@ function staticbridge_is_checkout_request(): bool
     // Store owners can change the WooCommerce checkout page slug. Use the
     // WooCommerce condition as a fallback so that page still receives this
     // theme's local-storage checkout, but leave order-received pages alone.
-    return function_exists('is_checkout') && is_checkout()
+    // Require a page: rendering checkout defines WOOCOMMERCE_CHECKOUT, which
+    // keeps is_checkout() true for every later page in the same static batch.
+    return is_page() && function_exists('is_checkout') && is_checkout()
+        && (int) get_queried_object_id() === (int) wc_get_page_id('checkout')
         && !(function_exists('is_order_received_page') && is_order_received_page());
 }
 
