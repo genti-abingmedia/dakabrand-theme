@@ -7,12 +7,14 @@ body.christmas-theme {
     --christmas-text: #fbf7ee;
     --christmas-muted: #c4cfc6;
     --christmas-line: #2f4d3f;
+    --catalog-scrollbar: #4a705d;
     --christmas-accent: #e7c56b;
     --christmas-accent-hover: #f2d88f;
     --christmas-ink: #0b1a14;
     --christmas-error: #ff9ca8;
     --christmas-red: #a51d2d;
     --christmas-red-hover: #c22a3b;
+    --nav-highlight: #ff5a5f;
     --brand-muted: var(--christmas-muted);
     --brand-line: var(--christmas-line);
     --brand-soft: var(--christmas-raised);

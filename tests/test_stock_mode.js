@@ -90,10 +90,16 @@ test('storage failures do not prevent stock-mode URLs from being formed', () => 
 });
 
 test('the Christmas collection opens complete after a stock mode was chosen', () => {
-    const page = fixture({ href: 'https://shop.test/product-category/black-friday/', storage: { 'stock-mode': 'onbackorder:onbackorder' } });
-    assert.equal(page.window.StaticBridgeStockMode.currentStatus(), '');
-    assert.equal(page.window.StaticBridgeStockMode.inheritUrl('/product-category/black-friday/').searchParams.has('stock_status'), false);
-    assert.equal(page.badge.hidden, true);
+    const both = '/shop/?categories=christmas-women%3AChristmas%2Cchristmas-man%3AChristmas';
+    let page;
+    for (const path of ['/product-category/women/christmas-women/', '/product-category/man/christmas-man/', both]) {
+        page = fixture({ href: 'https://shop.test' + path, storage: { 'stock-mode': 'onbackorder:onbackorder' } });
+        assert.equal(page.window.StaticBridgeStockMode.currentStatus(), '');
+        assert.equal(page.window.StaticBridgeStockMode.inheritUrl(path).searchParams.has('stock_status'), false);
+        assert.equal(page.badge.hidden, true);
+    }
+    const mixed = '/shop/?categories=christmas-women%3AChristmas%2Cshoes%3ASHOES';
+    assert.equal(page.window.StaticBridgeStockMode.inheritUrl(mixed).searchParams.get('stock_status'), 'onbackorder:onbackorder');
     const cart = fixture({ href: 'https://shop.test/cart/', storage: { 'stock-mode': 'onbackorder:onbackorder' } });
     assert.equal(cart.badge.hidden, false);
     // Other collections keep the visitor's choice.

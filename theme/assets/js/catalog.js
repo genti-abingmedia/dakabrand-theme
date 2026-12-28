@@ -9,6 +9,8 @@
     // Missing config must keep staged products hidden on older generated pages.
     var hiddenCategorySlugs = Array.isArray(config.hiddenProductCategorySlugs)
         ? config.hiddenProductCategorySlugs : ['black-friday'];
+    // The old slug remains until every product is refreshed in the filter index.
+    var christmasCategorySlugs = ['christmas-women', 'christmas-man', 'black-friday'];
     var messages = config.messages || {};
     var API = 'https://filter.gliterin.net/public/filter';
     // The filter must query the storefront the visitor has actually opened.
@@ -117,7 +119,7 @@
 
     function filterOptionLabel(facet, option) {
         if (facet.slug === 'categories' && String(option.slug) === 'big-offer-women') return 'Big Offer (W)';
-        if (facet.slug === 'categories' && String(option.slug) === 'black-friday') return message('Christmas', 'Christmas');
+        if (facet.slug === 'categories' && christmasCategorySlugs.includes(String(option.slug))) return message('Christmas', 'Christmas');
         return titleCaseFilterLabel(option.label);
     }
 
@@ -471,7 +473,7 @@
             addImageFallback(image, link);
             link.appendChild(image);
         } else showNoImage(link);
-        if (category) link.appendChild(element('p', 'product-card__category', String(category.slug) === 'black-friday'
+        if (category) link.appendChild(element('p', 'product-card__category', christmasCategorySlugs.includes(String(category.slug))
             ? message('Christmas', 'Christmas') : category.name || category.label || ''));
         link.appendChild(element('h2', '', product.name || message('product', 'Product')));
         card.appendChild(link);
@@ -539,7 +541,8 @@
                 Math.round((pricing.price - pricing.sale) / pricing.price * 100) + '%'));
         }
         if (stock.includes('onbackorder')) media.appendChild(element('span', 'storefront-product-card__stock', message('preorderDays', '15 days preorder')));
-        else if (stock.includes('outofstock')) media.appendChild(element('span', 'storefront-product-card__stock', message('outOfStock', 'Out of stock')));
+        // Variable products list every variation status; one sold-out size is not sold out.
+        else if (stock.includes('outofstock') && !stock.includes('instock')) media.appendChild(element('span', 'storefront-product-card__stock', message('outOfStock', 'Out of stock')));
 
         var phone = String(whatsappNumber || '').replace(/\D/g, '');
         if (phone) {
@@ -576,6 +579,14 @@
         return article;
     }
 
+    // Landing pages show products that can be bought, each in one section only.
+    function landingProducts(products, shown) {
+        return products.filter(function (product) {
+            var stock = (product.stock_status && product.stock_status.values) || [];
+            return (stock.includes('instock') || stock.includes('onbackorder')) && !shown.has(String(product.id));
+        });
+    }
+
     function railProducts(products, grid) {
         var allowedSlugs = grid.dataset.catalogCategorySlugs === undefined
             ? null : JSON.parse(grid.dataset.catalogCategorySlugs);
@@ -602,26 +613,32 @@
         return source;
     }
 
-    function loadRail(grid) {
+    function loadRail(grid, shown, previous) {
         var status = grid.parentElement.querySelector('[data-catalog-rail-status]');
         var limit = Math.max(1, Math.min(20, Number(grid.dataset.catalogLimit) || 10));
         var excluded = Number(grid.dataset.catalogExclude) || 0;
+        var landing = grid.dataset.catalogLanding !== undefined;
         // Rails power related products and the smaller grids on the Man/Women
         // pages. Like the full catalog, they must point Gliterin at the public
         // storefront while this theme runs on localhost.
         var storefront = isLocalhost() ? LOCALHOST_FALLBACK_STOREFRONT : STOREFRONT;
         var source = railSource(grid, storefront);
         source.searchParams.set('page', '1');
-        source.searchParams.set('limit', String(limit + (excluded ? 1 : 0)));
+        source.searchParams.set('limit', String(landing ? limit * 5 : limit + (excluded ? 1 : 0)));
         grid.setAttribute('aria-busy', 'true');
-        fetch(API + '?url=' + encodeURIComponent(source.href))
+        return fetch(API + '?url=' + encodeURIComponent(source.href))
             .then(function (response) { if (!response.ok) throw new Error('Catalog request failed'); return response.json(); })
+            // Earlier sections choose their products first.
+            .then(function (payload) { return previous.then(function () { return payload; }); })
             .then(function (payload) {
                 var data = payload && payload.result;
                 if (!data || !Array.isArray(data.products)) throw new Error('Invalid catalog response');
                 var rules = Array.isArray(data.discount_rules) ? data.discount_rules : [];
-                var cards = railProducts(data.products, grid)
-                    .slice(0, limit).map(function (product, index) {
+                var products = railProducts(data.products, grid);
+                if (landing) products = landingProducts(products, shown);
+                products = products.slice(0, limit);
+                products.forEach(function (product) { shown.add(String(product.id)); });
+                var cards = products.map(function (product, index) {
                         return grid.dataset.storefrontProductCards !== undefined
                             ? makeStorefrontCard(product, rules, Boolean(data.include_out_of_stock), index, data.whatsapp_number)
                             : makeRailCard(product, rules, Boolean(data.include_out_of_stock));
@@ -1121,7 +1138,10 @@
     }
 
     enhanceExistingCardImages();
-    rails.forEach(loadRail);
+    var shownRailProducts = new Set();
+    Array.prototype.reduce.call(rails, function (previous, grid) {
+        return loadRail(grid, shownRailProducts, previous);
+    }, Promise.resolve());
     if (!root) return;
 
     if (nodes.searchForm && nodes.search) {

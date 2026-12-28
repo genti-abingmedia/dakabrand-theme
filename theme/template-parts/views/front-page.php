@@ -17,7 +17,6 @@ if (!defined('ABSPATH')) {
         <h1><?php esc_html_e('Merry Christmas', 'dakabrand'); ?></h1>
         <p class="christmas-home__intro"><?php esc_html_e('Find the perfect gift for everyone on your list.', 'dakabrand'); ?></p>
         <nav class="christmas-home__actions" aria-label="<?php esc_attr_e('Choose a collection', 'dakabrand'); ?>">
-            <a class="christmas-button christmas-button--primary" href="<?php echo esc_url(home_url(DAKABRAND_CHRISTMAS_URL)); ?>"><?php esc_html_e('Shop Christmas Gifts', 'dakabrand'); ?></a>
             <a class="christmas-button" href="<?php echo esc_url(staticbridge_department_page_url('man')); ?>"><?php esc_html_e('Man', 'dakabrand'); ?></a>
             <a class="christmas-button" href="<?php echo esc_url(staticbridge_department_page_url('woman')); ?>"><?php esc_html_e('Woman', 'dakabrand'); ?></a>
         </nav>

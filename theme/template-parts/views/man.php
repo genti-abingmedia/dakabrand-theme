@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
 }
 
 $man_categories = array(
-    __('Christmas', 'dakabrand') => DAKABRAND_CHRISTMAS_URL,
+    __('Christmas', 'dakabrand') => DAKABRAND_CHRISTMAS_MAN_URL,
     __('New', 'dakabrand')      => '/product-category/man/',
     __('Puffers', 'dakabrand')  => '/product-category/man/clothing-man/?categories=jackets-man%3AJackets&page=1&limit=20&keyword=Puffer',
     __('Sneakers', 'dakabrand') => '/product-category/man/?categories=shoes-man%3ASHOES',
@@ -54,7 +54,7 @@ $man_collections = array(
             <nav class="christmas-hero__actions" aria-label="<?php esc_attr_e('Choose a collection', 'dakabrand'); ?>">
                 <a class="christmas-button" href="<?php echo esc_url(home_url(add_query_arg('stock_status', 'instock:instock', $man_catalog_url))); ?>" data-stock-mode="instock"><?php esc_html_e('In Stock', 'dakabrand'); ?></a>
                 <a class="christmas-button" href="<?php echo esc_url(home_url(add_query_arg('stock_status', 'onbackorder:onbackorder', $man_catalog_url))); ?>" data-stock-mode="preorder"><?php esc_html_e('Preorder', 'dakabrand'); ?></a>
-                <a class="christmas-button christmas-button--primary" href="<?php echo esc_url(home_url(DAKABRAND_CHRISTMAS_URL)); ?>"><?php esc_html_e('Christmas Gifts', 'dakabrand'); ?></a>
+                <a class="christmas-button christmas-button--primary" href="<?php echo esc_url(home_url(DAKABRAND_CHRISTMAS_MAN_URL)); ?>"><?php esc_html_e('Christmas Gifts', 'dakabrand'); ?></a>
             </nav>
         </div>
     </section>
@@ -83,7 +83,7 @@ $man_collections = array(
 
         <section class="man-collection site-shell" aria-labelledby="man-<?php echo esc_attr($collection_key); ?>-title">
             <h2 id="man-<?php echo esc_attr($collection_key); ?>-title"><?php echo esc_html($collection[0]); ?></h2>
-            <div class="man-product-grid product-grid" data-product-grid data-storefront-product-cards data-catalog-source="<?php echo esc_url($collection[1]); ?>" data-catalog-limit="10" data-catalog-category-slugs="<?php echo esc_attr(wp_json_encode($man_category_slugs)); ?>" aria-busy="true"></div>
+            <div class="man-product-grid product-grid" data-product-grid data-storefront-product-cards data-catalog-source="<?php echo esc_url($collection[1]); ?>" data-catalog-limit="10" data-catalog-landing data-catalog-category-slugs="<?php echo esc_attr(wp_json_encode($man_category_slugs)); ?>" aria-busy="true"></div>
             <p class="catalog-rail-status" role="status" data-catalog-rail-status><?php esc_html_e('Loading products…', 'dakabrand'); ?></p>
 
             <a class="man-collection__cta" href="<?php echo esc_url(home_url($collection[1])); ?>"><?php esc_html_e('View all', 'dakabrand'); ?></a>

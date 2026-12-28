@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
 }
 
 $woman_categories = array(
-    __('Christmas', 'dakabrand') => DAKABRAND_CHRISTMAS_URL,
+    __('Christmas', 'dakabrand') => DAKABRAND_CHRISTMAS_WOMEN_URL,
     __('New', 'dakabrand')        => '/product-category/women/',
     __('Puffers', 'dakabrand')    => '/product-category/women/?page=1&limit=20&keyword=Puffer',
     __('Bags', 'dakabrand')       => '/product-category/women/?categories=handbags%3ABags',
@@ -16,10 +16,13 @@ $woman_categories = array(
     __('Sunglasses', 'dakabrand') => '/product-category/women/accessories/?categories=sunglasses-women%3ASunglasses',
 );
 
+// The filter service needs an explicit category; it ignores the archive path.
+$woman_catalog_url = wp_make_link_relative(staticbridge_catalog_category_url('/product-category/women/', 'women'));
+
 $woman_collections = array(
-    'new'     => array(__('New In', 'dakabrand'), '/product-category/women/'),
-    'deals'   => array(__('Top Deals', 'dakabrand'), '/product-category/big-offer-women/'),
-    'limited' => array(__('Limited Stock', 'dakabrand'), '/product-category/women/?stock_status=instock%3Ainstock'),
+    'new'     => array(__('New In', 'dakabrand'), add_query_arg('orderby', 'date_created-desc', $woman_catalog_url)),
+    'deals'   => array(__('Top Deals', 'dakabrand'), wp_make_link_relative(staticbridge_catalog_category_url('/product-category/women/', 'big-offer-women'))),
+    'limited' => array(__('Limited Stock', 'dakabrand'), add_query_arg('stock_status', 'instock:instock', $woman_catalog_url)),
 );
 
 ?>
@@ -37,7 +40,7 @@ $woman_collections = array(
             <nav class="christmas-hero__actions" aria-label="<?php esc_attr_e('Choose a collection', 'dakabrand'); ?>">
                 <a class="christmas-button" href="<?php echo esc_url(home_url('/product-category/women/?stock_status=instock%3Ainstock')); ?>" data-stock-mode="instock"><?php esc_html_e('In Stock', 'dakabrand'); ?></a>
                 <a class="christmas-button" href="<?php echo esc_url(home_url('/product-category/women/?stock_status=onbackorder%3Aonbackorder')); ?>" data-stock-mode="preorder"><?php esc_html_e('Preorder', 'dakabrand'); ?></a>
-                <a class="christmas-button christmas-button--primary" href="<?php echo esc_url(home_url(DAKABRAND_CHRISTMAS_URL)); ?>"><?php esc_html_e('Christmas Gifts', 'dakabrand'); ?></a>
+                <a class="christmas-button christmas-button--primary" href="<?php echo esc_url(home_url(DAKABRAND_CHRISTMAS_WOMEN_URL)); ?>"><?php esc_html_e('Christmas Gifts', 'dakabrand'); ?></a>
             </nav>
         </div>
     </section>
@@ -66,7 +69,7 @@ $woman_collections = array(
 
         <section class="woman-collection man-collection site-shell" aria-labelledby="woman-<?php echo esc_attr($collection_key); ?>-title">
             <h2 id="woman-<?php echo esc_attr($collection_key); ?>-title"><?php echo esc_html($collection[0]); ?></h2>
-            <div class="woman-product-grid man-product-grid product-grid" data-product-grid data-storefront-product-cards data-catalog-source="<?php echo esc_url($collection[1]); ?>" data-catalog-limit="10" aria-busy="true"></div>
+            <div class="woman-product-grid man-product-grid product-grid" data-product-grid data-storefront-product-cards data-catalog-source="<?php echo esc_url($collection[1]); ?>" data-catalog-limit="10" data-catalog-landing aria-busy="true"></div>
             <p class="catalog-rail-status" role="status" data-catalog-rail-status><?php esc_html_e('Loading products…', 'dakabrand'); ?></p>
 
             <a class="woman-collection__cta man-collection__cta" href="<?php echo esc_url(home_url($collection[1])); ?>"><?php esc_html_e('View all', 'dakabrand'); ?></a>

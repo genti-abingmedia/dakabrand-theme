@@ -58,6 +58,13 @@
 .catalog-facet summary::after { content: '+'; font-size: 1.15rem; font-weight: 400; }
 .catalog-facet[open] summary::after { content: '−'; }
 .catalog-facet__options { display: grid; gap: .1rem; max-height: 15rem; margin-top: .9rem; overflow-y: auto; }
+.catalog-facet__options, .catalog-filters__body { scrollbar-width: thin; scrollbar-color: var(--catalog-scrollbar, #b8b8b8) transparent; }
+/* Safari before 18.2 supports only the prefixed scrollbar styles. */
+@supports not (scrollbar-width: thin) {
+    :is(.catalog-facet__options, .catalog-filters__body)::-webkit-scrollbar { width: .4rem; }
+    :is(.catalog-facet__options, .catalog-filters__body)::-webkit-scrollbar-track { background: transparent; }
+    :is(.catalog-facet__options, .catalog-filters__body)::-webkit-scrollbar-thumb { background: var(--catalog-scrollbar, #b8b8b8); border-radius: 999px; }
+}
 .catalog-facet__option { display: flex; align-items: center; gap: .65rem; min-height: 2.15rem; color: #383838; font-size: .79rem; cursor: pointer; }
 .catalog-facet__option input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--brand-black); cursor: pointer; }
 .catalog-facet__option span:nth-child(2) { min-width: 0; flex: 1; }

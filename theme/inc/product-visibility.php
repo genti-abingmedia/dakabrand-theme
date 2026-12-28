@@ -4,10 +4,16 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-/** Public category name: the Black Friday collection is presented as Christmas. */
+/** Campaign categories, including the slug used before they were split and renamed. */
+function staticbridge_christmas_category_slugs(): array
+{
+    return array('christmas-women', 'christmas-man', 'black-friday');
+}
+
+/** Public category name: campaign collections share the translated Christmas label. */
 function staticbridge_category_label(WP_Term $term): string
 {
-    return 'product_cat' === $term->taxonomy && 'black-friday' === $term->slug
+    return 'product_cat' === $term->taxonomy && in_array($term->slug, staticbridge_christmas_category_slugs(), true)
         ? __('Christmas', 'dakabrand')
         : $term->name;
 }
@@ -23,9 +29,12 @@ function staticbridge_hidden_product_category_slugs(): array
         return $cached_slugs;
     }
 
-    $slugs = array('black-friday');
-    $term = get_term_by('slug', 'black-friday', 'product_cat');
-    if ($term instanceof WP_Term) {
+    $slugs = staticbridge_christmas_category_slugs();
+    foreach (staticbridge_christmas_category_slugs() as $slug) {
+        $term = get_term_by('slug', $slug, 'product_cat');
+        if (!$term instanceof WP_Term) {
+            continue;
+        }
         $children = get_term_children($term->term_id, 'product_cat');
         if (!is_wp_error($children)) {
             foreach ($children as $id) {
@@ -66,7 +75,7 @@ function staticbridge_exclude_staged_products(WP_Query $query): void
     $tax_query[] = array(
         'taxonomy' => 'product_cat',
         'field' => 'slug',
-        'terms' => array('black-friday'),
+        'terms' => staticbridge_christmas_category_slugs(),
         'operator' => 'NOT IN',
         'include_children' => true,
     );

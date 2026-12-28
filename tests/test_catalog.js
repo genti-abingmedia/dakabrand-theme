@@ -15,7 +15,7 @@ function fixture(href, config) {
     };
     // Expose the request functions without starting the DOM rendering lifecycle.
     const setup = source.slice(0, source.indexOf('    enhanceExistingCardImages();')) +
-        'window.catalog = { sourceUrl, fetchCatalogPage, storefrontCatalog, isStorefrontProduct, railProducts, railSource, filterOptionLabel }; })();';
+        'window.catalog = { sourceUrl, fetchCatalogPage, storefrontCatalog, isStorefrontProduct, railProducts, landingProducts, railSource, filterOptionLabel }; })();';
     vm.runInNewContext(setup, {
         window, document, URL, URLSearchParams,
         fetch(url, options) {
@@ -149,10 +149,25 @@ test('generated Man rails send explicit category filters and newest ordering', (
 });
 
 test('the Black Friday category is presented as Christmas without changing its filter slug', () => {
+    for (const slug of ['christmas-women', 'christmas-man']) {
+        const albanianPage = fixture('https://dakabrand.uk/shop/', { messages: { Christmas: 'Krishtlindje' } });
+        assert.equal(albanianPage.filterOptionLabel({ slug: 'categories' }, { slug, label: 'Christmas' }), 'Krishtlindje');
+    }
     const option = { slug: 'black-friday', label: 'Black Friday' };
     const page = fixture('https://dakabrand.uk/shop/', { hiddenProductCategorySlugs: [] });
     assert.equal(page.filterOptionLabel({ slug: 'categories' }, option), 'Christmas');
     assert.equal(option.slug, 'black-friday');
     const albanian = fixture('https://dakabrand.uk/shop/', { messages: { Christmas: 'Krishtlindje' } });
     assert.equal(albanian.filterOptionLabel({ slug: 'categories' }, option), 'Krishtlindje');
+});
+
+test('landing sections skip sold-out products and products already shown', () => {
+    const page = fixture('https://dakabrand.uk/woman/', { hiddenProductCategorySlugs: [] });
+    const products = [
+        { id: 1, stock_status: { values: ['outofstock'] } },
+        { id: 2, stock_status: { values: ['outofstock', 'instock'] } },
+        { id: 3, stock_status: { values: ['onbackorder'] } },
+        { id: 4, stock_status: { values: ['instock'] } }
+    ];
+    assert.deepEqual(Array.from(page.landingProducts(products, new Set(['4'])), product => product.id), [2, 3]);
 });

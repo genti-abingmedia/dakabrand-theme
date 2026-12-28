@@ -11,7 +11,13 @@ if (!defined('DAKABRAND_SHOW_BLACK_FRIDAY_PRODUCTS')) {
 }
 
 // Where the Christmas campaign buttons and navigation links point.
-// Shows the Black Friday products; change it once a Christmas category exists.
+// General links open both collections; Women and Man links open their own.
 if (!defined('DAKABRAND_CHRISTMAS_URL')) {
-    define('DAKABRAND_CHRISTMAS_URL', '/product-category/black-friday/');
+    define('DAKABRAND_CHRISTMAS_URL', '/shop/?categories=christmas-women%3AChristmas%2Cchristmas-man%3AChristmas');
+}
+if (!defined('DAKABRAND_CHRISTMAS_WOMEN_URL')) {
+    define('DAKABRAND_CHRISTMAS_WOMEN_URL', '/product-category/women/christmas-women/');
+}
+if (!defined('DAKABRAND_CHRISTMAS_MAN_URL')) {
+    define('DAKABRAND_CHRISTMAS_MAN_URL', '/product-category/man/christmas-man/');
 }

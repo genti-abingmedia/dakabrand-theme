@@ -194,12 +194,22 @@
             instock: 'instock:instock',
             available: 'instock:instock,outofstock:outofstock'
         };
-        // The Christmas collection always opens complete, whatever mode is saved.
-        var campaignPath = '/product-category/black-friday';
+        var campaignSlugs = ['christmas-women', 'christmas-man'];
         var excludedPaths = [
-            campaignPath, '/cart', '/checkout', '/my-account', '/contact-us', '/privacy-policy',
+            '/cart', '/checkout', '/my-account', '/contact-us', '/privacy-policy',
             '/terms-conditions', '/refund-returns', '/wp-admin', '/wp-login.php'
         ];
+
+        // Christmas collections always open complete, whatever mode is saved.
+        function isCampaignUrl(url) {
+            var categories = url.searchParams.get('categories');
+            if (categories) {
+                return categories.split(',').every(function (token) {
+                    return campaignSlugs.includes(token.split(':')[0].trim());
+                });
+            }
+            return campaignSlugs.includes(url.pathname.replace(/\/+$/, '').split('/').pop());
+        }
 
         function normalizedStatus(value) {
             return typeof value === 'string' && value.trim() ? value.trim() : '';
@@ -249,7 +259,7 @@
         function currentStatus() {
             var params = new URLSearchParams(window.location.search);
             var explicit = normalizedStatus(params.get('stock_status'));
-            return explicit || (window.location.pathname.replace(/\/+$/, '') === campaignPath ? '' : savedStatus());
+            return explicit || (isCampaignUrl(new URL(window.location.href)) ? '' : savedStatus());
         }
 
         function refreshBadge() {
@@ -265,7 +275,7 @@
 
         function isExcludedDestination(url) {
             var path = url.pathname.replace(/\/+$/, '') || '/';
-            return path === '/' || excludedPaths.some(function (excluded) {
+            return path === '/' || isCampaignUrl(url) || excludedPaths.some(function (excluded) {
                 return path === excluded || path.indexOf(excluded + '/') === 0;
             });
         }

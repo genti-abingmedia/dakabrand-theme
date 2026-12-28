@@ -46,11 +46,14 @@ Frontend developers may change markup and design freely, but should preserve:
 ## Black Friday campaign and visibility
 
 The storefront uses the monochrome `assets/css/black-friday.css` campaign layer.
-The homepage links to `/product-category/black-friday/`, `/woman/`, and `/man/`;
-Black Friday is also linked from desktop/mobile navigation and department pages.
+The homepage links to both Christmas collections (`christmas-women` and
+`christmas-man`), `/woman/`, and `/man/`. Desktop and department links open the
+matching collection. The URLs are the `DAKABRAND_CHRISTMAS_*` constants in
+`theme/config.php`.
 Halloween assets remain archived in the theme but are not loaded or rendered.
 
-Products in the category slug `black-friday` (and its children) are visible by
+Products in `christmas-women`, `christmas-man`, or the former `black-friday`
+slug (and their children) are visible by
 default. The existing launch switch in `theme/config.php` is enabled:
 
 ```php
