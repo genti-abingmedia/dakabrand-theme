@@ -254,6 +254,7 @@ require_once get_template_directory() . '/inc/onesignal.php';
 require_once get_template_directory() . '/inc/render-api.php';
 require_once get_template_directory() . '/inc/product-data.php';
 require_once get_template_directory() . '/inc/remittance-gateway.php';
+require_once get_template_directory() . '/inc/admin-category-labels.php';
 
 function staticbridge_theme_setup(): void
 {
